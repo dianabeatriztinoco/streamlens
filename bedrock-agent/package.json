@@ -1,0 +1,14 @@
+{
+    "name": "bedrock-agent",
+    "version": "1.0.0",
+    "description": "Agent to fetch artist streams from backend",
+    "main": "fetchStreams.js",
+    "scripts": {
+        "start": "node fetchStreams.js"
+    },
+    "dependencies": {
+        "axios": "^1.6.0"
+    },
+    "author": "",
+    "license": "MIT"
+}

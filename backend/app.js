@@ -75,7 +75,7 @@ app.get('/auth/spotify/callback', async (req, res) => {
             refreshToken: refresh_token,
             expiresAt: Date.now() + expires_in * 1000
         };
-        console.log(tokenStore)
+        console.log("token stored in token", tokenStore)
         // redirect frontend with user id
         res.redirect(
             `http://localhost:3000/?spotifyUserId=${spotifyUserId}&displayName=${encodeURIComponent(
@@ -123,6 +123,7 @@ app.get('/artist/:artistId/streams', async (req, res) => {
         if (!spotifyUserId) return res.status(400).json({ error: 'spotifyUserId required' });
 
         const token = await getValidAccessToken(spotifyUserId);
+        console.log(token)
 
         // Simulated private API response
         const totalStreams = Math.floor(Math.random() * 1000000);
